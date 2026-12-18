@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kebijakan Privasi — ArsipKu</title>
-  <meta name="description" content="Kebijakan Privasi aplikasi desktop ArsipKu (Arsip Digital) terkait penggunaan akun Google dan Google Drive API.">
+  <title>Kebijakan Privasi — ArsipKu v1.1</title>
+  <meta name="description" content="Kebijakan Privasi aplikasi desktop ArsipKu v1.1 (Arsip Digital) oleh Klinik Software terkait penggunaan akun Google dan Google Drive API.">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -64,7 +64,22 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     .brand-name { font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .ver-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
     .brand-sub { font-size: 10px; font-weight: 700; color: var(--amber); letter-spacing: 0.12em; text-transform: uppercase; }
     .back-link {
       font-size: 13px;
@@ -165,7 +180,10 @@
           </svg>
         </div>
         <div>
-          <div class="brand-name">ArsipKu</div>
+          <div class="brand-title-row">
+            <span class="brand-name">ArsipKu</span>
+            <span class="ver-pill">v1.1</span>
+          </div>
           <div class="brand-sub">Arsip Digital</div>
         </div>
       </a>
@@ -176,12 +194,12 @@
   <main>
     <div class="container">
       <article class="doc">
-        <span class="updated">Terakhir diperbarui: 17 Desember 2026</span>
+        <span class="updated">Versi 1.1 &middot; Terakhir diperbarui: 18 Desember 2026</span>
         <h1>Kebijakan Privasi &mdash; ArsipKu</h1>
         <p class="lead">
-          Kebijakan Privasi ini menjelaskan bagaimana aplikasi desktop <strong>ArsipKu (Arsip Digital)</strong>
-          mengumpulkan, menggunakan, menyimpan, dan melindungi informasi Anda saat masuk dan menggunakan
-          layanan melalui akun Google.
+          Kebijakan Privasi ini menjelaskan bagaimana aplikasi desktop <strong>ArsipKu v1.1 (Arsip Digital)</strong>
+          yang dikembangkan oleh <strong>Klinik Software</strong> mengumpulkan, menggunakan, menyimpan, dan melindungi
+          informasi Anda saat masuk dan menggunakan layanan melalui akun Google.
         </p>
 
         <h2>1. Informasi yang Kami Akses</h2>
@@ -190,28 +208,36 @@
           <li>
             <strong>Identitas &amp; Alamat Email Google</strong> (<code>openid</code>, <code>userinfo.email</code>):
             Digunakan untuk mengautentikasi akun Anda, menentukan level akses (<em>Admin</em>, <em>Petugas</em>, atau <em>User</em>),
-            serta mencatat identitas pengunggah dokumen.
+            mengelompokkan pengguna berdasarkan instansi/unit kerja, serta mencatat identitas pengunggah dokumen.
           </li>
           <li>
             <strong>Akses Google Drive</strong> (<code>drive.file</code>, <code>drive.readonly</code>):
-            Digunakan untuk membuat folder <code>ARSIP_DIGITAL_SAYA</code> di Google Drive Anda, mengunggah file arsip,
-            menampilkan pratinjau dokumen di dalam aplikasi, mengunduh file ke komputer Anda, menggabungkan arsip menjadi satu file PDF,
-            serta mengatur izin baca sesuai status privasi dokumen.
+            Digunakan secara khusus atas tindakan pengguna untuk:
+            <ul>
+              <li>Membuat folder <code>ARSIP_DIGITAL_SAYA</code> dan mengunggah satu atau banyak file arsip sekaligus.</li>
+              <li>Menampilkan thumbnail dokumen (mode Petak) serta pratinjau dokumen bergaya Google Drive di dalam aplikasi.</li>
+              <li>Mengunduh salinan file ke komputer Anda dan menggabungkan beberapa arsip menjadi satu file PDF secara lokal.</li>
+              <li>Mengganti nama file di Google Drive saat Anda menggunakan fitur <strong>Ganti Nama File</strong>.</li>
+              <li>Membaca informasi kapasitas penyimpanan akun Google Drive (<code>storageQuota</code>) guna menampilkan indikator ruang terpakai dan ukuran Sampah.</li>
+              <li>Mengelola folder <strong>Sampah Google Drive</strong> (menampilkan daftar file di Sampah, memulihkan file, menghapus permanen per file, atau mengosongkan Sampah setelah konfirmasi eksplisit dari Anda).</li>
+              <li>Mengatur atau mencabut izin baca (<em>reader permission</em>) sesuai status privasi dokumen yang Anda pilih.</li>
+            </ul>
           </li>
         </ul>
 
         <h2>2. Penggunaan &amp; Penyimpanan Data</h2>
         <ul>
           <li><strong>File Dokumen:</strong> Seluruh file yang Anda unggah disimpan langsung di Google Drive milik Anda sendiri (di dalam folder <code>ARSIP_DIGITAL_SAYA</code>), bukan pada server pihak ketiga.</li>
-          <li><strong>Metadata Arsip:</strong> Informasi seperti judul arsip, nama file, kategori, ukuran file, deskripsi, dan status privasi dicatat pada basis data internal instansi (Google Sheets) agar arsip mudah dicari dan dikelola.</li>
-          <li><strong>Sesi Login Lokal:</strong> Token autentikasi (<code>token.json</code>) disimpan secara lokal di perangkat Anda agar sesi tetap aktif saat aplikasi dibuka kembali, dan dihapus otomatis ketika Anda menekan tombol <strong>Keluar</strong>.</li>
-          <li><strong>Privasi Dokumen:</strong> Dokumen yang ditandai <strong>Privat</strong> oleh <em>User</em> atau <em>Admin</em> disembunyikan dari akses <em>Petugas</em> dan izin baca Google Drive-nya tidak diberikan kepada akun Petugas.</li>
+          <li><strong>Metadata Arsip &amp; Profil:</strong> Informasi seperti nama lengkap, instansi/unit kerja, judul arsip, nama file, kategori, ukuran file, deskripsi, dan status privasi dicatat pada basis data internal instansi (Google Sheets) agar arsip mudah dicari, difilter, dan dikelola.</li>
+          <li><strong>Sesi Login &amp; Cache Sementara Lokal:</strong> Token autentikasi (<code>token.json</code>) dan preferensi tampilan (seperti mode Daftar/Petak) disimpan secara lokal di perangkat Anda agar sesi tetap nyaman digunakan. File cache sementara untuk pratinjau, thumbnail, dan penggabungan PDF disimpan hanya di direktori sementara lokal dan dibersihkan otomatis saat sesi berakhir atau Anda menekan tombol <strong>Keluar</strong>.</li>
+          <li><strong>Privasi Dokumen Ketat &amp; Isolasi Instansi:</strong> Dokumen yang Anda tandai sebagai <strong>Privat</strong> sepenuhnya disembunyikan dari akses <strong>Admin</strong> maupun <strong>Petugas</strong> (hanya pemilik dokumen yang dapat melihatnya, dan izin baca Google Drive tidak diberikan atau langsung dicabut). Sementara itu, akun <strong>Petugas</strong> hanya dapat mengakses arsip berstatus <em>Terbuka</em> milik pengguna dalam satu instansi/unit kerja yang sama.</li>
         </ul>
 
         <h2>3. Pembagian Data &amp; Kepatuhan Google API</h2>
         <p>
-          ArsipKu <strong>tidak pernah</strong> menjual, menyewakan, atau membagikan data pribadi maupun isi dokumen
-          Google Drive Anda kepada pihak ketiga mana pun untuk keperluan iklan, pemasaran, atau tujuan komersial lainnya.
+          ArsipKu dan <strong>Klinik Software</strong> <strong>tidak pernah</strong> menjual, menyewakan, atau membagikan data pribadi
+          maupun isi dokumen Google Drive Anda kepada pihak ketiga mana pun untuk keperluan iklan, analitik pemasaran,
+          pelatihan model AI, atau tujuan komersial lainnya.
         </p>
         <div class="callout">
           Penggunaan dan transfer informasi yang diterima ArsipKu dari Google API sepenuhnya mematuhi
@@ -221,31 +247,38 @@
         </div>
 
         <h2>4. Kontrol &amp; Hak Pengguna</h2>
-        <p>Anda memiliki kendali penuh atas akun dan dokumen Anda:</p>
+        <p>Anda memiliki kendali penuh atas akun, profil, dan dokumen Anda:</p>
         <ul>
-          <li>Menghapus arsip kapan saja melalui aplikasi (file dipindahkan ke Sampah Google Drive Anda).</li>
-          <li>Mengubah status privasi dokumen antara <em>Terbuka</em> dan <em>Privat</em> kapan saja.</li>
-          <li>Menghapus sesi lokal dengan menekan tombol <strong>Keluar</strong> di aplikasi.</li>
+          <li>Memperbarui nama lengkap dan instansi/unit kerja kapan saja melalui menu <strong>Pengaturan Profil</strong>.</li>
+          <li>Mengganti nama file (tersinkron ke Google Drive) dan mengubah kategori arsip kapan saja.</li>
+          <li>Mengubah status privasi dokumen antara <em>Terbuka</em> dan <em>Privat</em> (menyembunyikan dokumen dari Admin maupun Petugas) kapan saja.</li>
+          <li>Menghapus arsip ke Sampah Google Drive, memulihkan file dari Sampah, menghapus file secara permanen per item, atau mengosongkan Sampah Drive dengan konfirmasi.</li>
+          <li>Menghapus sesi login lokal dan cache pratinjau dengan menekan tombol <strong>Keluar</strong> di aplikasi.</li>
           <li>Mencabut izin akses ArsipKu kapan saja melalui pengaturan akun Google di <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
         </ul>
 
         <h2>5. Perubahan Kebijakan Privasi</h2>
         <p>
           Kebijakan Privasi ini dapat diperbarui sewaktu-waktu apabila terdapat penambahan fitur atau penyesuaian
-          aturan layanan. Tanggal pembaruan terbaru akan selalu dicantumkan di bagian atas halaman ini.
+          aturan layanan. Versi aplikasi dan tanggal pembaruan terbaru akan selalu dicantumkan di bagian atas halaman ini.
         </p>
 
-        <h2>6. Kontak</h2>
+        <h2>6. Pengembang &amp; Kontak</h2>
         <p>
-          Jika Anda memiliki pertanyaan atau permintaan terkait Kebijakan Privasi ini, silakan hubungi pengelola aplikasi melalui email:
-          <a href="mailto:mavval.07@gmail.com"><strong>mavval.07@gmail.com</strong></a>.
+          Aplikasi ArsipKu dikembangkan oleh <strong>Klinik Software</strong>. Jika Anda memiliki pertanyaan, masukan,
+          atau permintaan terkait Kebijakan Privasi ini, silakan hubungi kami melalui:
         </p>
+        <ul>
+          <li><strong>Pengembang:</strong> Klinik Software</li>
+          <li><strong>Halaman Resmi:</strong> <a href="https://mavval-07.github.io/ArsipKu/">https://mavval-07.github.io/ArsipKu/</a></li>
+          <li><strong>Email:</strong> <a href="mailto:mavval.07@gmail.com"><strong>mavval.07@gmail.com</strong></a></li>
+        </ul>
       </article>
     </div>
   </main>
 
   <footer>
-    &copy; 2026 ArsipKu &mdash; Arsip Digital &middot; <a href="index.html">Beranda</a>
+    Copyright @ 2026, Arsipku. &mdash; Dikembangkan oleh <strong>Klinik Software</strong> &middot; <a href="index.html">Beranda</a>
   </footer>
 </body>
 </html>
