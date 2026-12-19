@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ArsipKu v1.1 — Aplikasi Arsip Digital Desktop</title>
-  <meta name="description" content="ArsipKu v1.1 adalah aplikasi arsip digital desktop terintegrasi Google Drive untuk mengunggah banyak file sekaligus, pratinjau ala Google Drive, mengganti nama file, mengelola Sampah Drive, dan menggabungkan PDF secara aman.">
+  <title>ArsipKu v1.2 — Aplikasi Arsip Digital Desktop</title>
+  <meta name="description" content="ArsipKu v1.2 adalah aplikasi arsip digital desktop terintegrasi Google Drive dengan fitur tema gelap/terang, seret & lepas (drag & drop), opsi file duplikat, hapus banyak arsip, kelola kategori dinamis, pembaruan online via Google Drive, dan gabung PDF.">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -20,6 +20,8 @@
       --amber-soft: #fef3c7;
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
     }
     * { box-sizing: border-box; }
     body {
@@ -102,7 +104,7 @@
       border-bottom: 1px solid var(--border);
     }
     .hero-inner {
-      max-width: 760px;
+      max-width: 780px;
     }
     .badge {
       display: inline-flex;
@@ -194,6 +196,7 @@
     }
     .card-icon.amber { background: var(--amber-soft); color: var(--amber); }
     .card-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .card-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
     .card h3 {
       margin: 0 0 6px;
       font-size: 16px;
@@ -240,6 +243,13 @@
     .release-list li {
       font-size: 14px;
       color: var(--muted);
+    }
+    .release-prev {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--subtle);
     }
     .info-box {
       background: var(--surface);
@@ -299,14 +309,14 @@
         <div>
           <div class="brand-title-row">
             <span class="brand-name">ArsipKu</span>
-            <span class="ver-pill">v1.1</span>
+            <span class="ver-pill">v1.2</span>
           </div>
           <div class="brand-sub">Arsip Digital</div>
         </div>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
         <a href="#fitur">Fitur</a>
-        <a href="#pembaruan">Versi 1.1</a>
+        <a href="#pembaruan">Versi 1.2</a>
         <a href="#keamanan">Keamanan</a>
         <a href="privacy.html">Kebijakan Privasi</a>
       </nav>
@@ -317,13 +327,14 @@
     <section class="hero">
       <div class="container">
         <div class="hero-inner">
-          <div class="badge">Versi 1.1 &middot; Aplikasi Desktop Windows &middot; Terintegrasi Google Drive</div>
+          <div class="badge">Versi 1.2 &middot; Aplikasi Desktop Windows &middot; Terintegrasi Google Drive</div>
           <h1>Kelola Arsip Digital Lebih Rapi, Cepat, dan Aman</h1>
           <p>
-            <strong>ArsipKu</strong> adalah aplikasi desktop dari <strong>Klinik Software</strong> untuk mengunggah banyak file sekaligus,
-            menata tata letak Daftar maupun Petak dengan thumbnail, mempratinjau dokumen bergaya Google Drive, mengganti nama file,
-            mengelola Sampah Drive, dan menggabungkan arsip menjadi satu file PDF. Seluruh dokumen tersimpan langsung di
-            Google Drive milik pengguna masing-masing melalui autentikasi resmi Google OAuth 2.0.
+            <strong>ArsipKu</strong> adalah aplikasi desktop dari <strong>Klinik Software</strong> untuk mengunggah banyak file sekaligus
+            (termasuk seret &amp; lepas dan opsi penanganan file duplikat), beralih antara Tema Gelap &amp; Terang, menata tampilan
+            Daftar maupun Petak dengan thumbnail, mempratinjau dokumen bergaya Google Drive, mengelola Sampah Drive, menggabungkan PDF,
+            serta menerima pembaruan aplikasi otomatis lewat Google Drive. Seluruh dokumen tersimpan langsung di Google Drive milik
+            pengguna masing-masing melalui autentikasi resmi Google OAuth 2.0.
           </p>
           <div class="actions">
             <a href="#fitur" class="btn btn-primary">Lihat Fitur Utama</a>
@@ -347,8 +358,18 @@
                 <line x1="12" y1="3" x2="12" y2="15"/>
               </svg>
             </div>
-            <h3>Unggah Banyak File &amp; Progres Real-Time</h3>
-            <p>Unggah satu atau banyak file sekaligus langsung ke folder <strong>ARSIP_DIGITAL_SAYA</strong> di Google Drive, lengkap dengan pengaturan judul &amp; kategori per file serta animasi persentase progres 0%&ndash;100%.</p>
+            <h3>Unggah Banyak File, Drag &amp; Drop, &amp; Opsi Duplikat</h3>
+            <p>Pilih atau seret &amp; lepaskan satu maupun banyak file sekaligus ke folder <strong>ARSIP_DIGITAL_SAYA</strong> dengan progres real-time 0%&ndash;100%, pengaturan judul &amp; kategori per file, serta pilihan cerdas saat nama file sudah ada (<em>Ganti</em>, <em>Simpan Keduanya</em>, atau <em>Lewati</em>).</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </div>
+            <h3>Tema Gelap &amp; Terang Beranimasi</h3>
+            <p>Beralih nyaman antara mode <strong>Terang</strong> dan <strong>Gelap</strong> langsung dari tombol sakelar beranimasi di header sidebar maupun halaman login. Pilihan tema tersimpan otomatis di perangkat Anda.</p>
           </article>
 
           <article class="card">
@@ -360,8 +381,8 @@
                 <rect x="14" y="14" width="7" height="7" rx="1"/>
               </svg>
             </div>
-            <h3>Tata Letak Daftar &amp; Petak + Thumbnail</h3>
-            <p>Beralih cepat antara tampilan <strong>Daftar</strong> dan <strong>Petak (Grid)</strong> mirip Google Drive, dilengkapi pratinjau thumbnail otomatis untuk file PDF dan gambar.</p>
+            <h3>Tata Letak Daftar &amp; Petak + Hapus Banyak</h3>
+            <p>Ganti tampilan antara <strong>Daftar</strong> dan <strong>Petak (Grid)</strong> lengkap dengan thumbnail otomatis untuk PDF &amp; gambar, serta fitur centang beberapa arsip sekaligus untuk <strong>Hapus Massal</strong> dalam satu klik.</p>
           </article>
 
           <article class="card">
@@ -372,7 +393,7 @@
               </svg>
             </div>
             <h3>Popup Pratinjau Bergaya Google Drive</h3>
-            <p>Tinjau PDF (dengan panel halaman, zoom, Fit, cetak, dan simpan), gambar, maupun teks dalam popup latar transparan yang dapat ditutup lewat tombol silang, <strong>Esc</strong>, atau klik ruang kosong.</p>
+            <p>Tinjau PDF (dengan panel halaman, zoom, Fit, cetak, dan simpan), gambar, maupun teks dalam popup latar transparan dengan navigasi antar dokumen (&larr;/&rarr;), tombol silang, <strong>Esc</strong>, atau klik ruang kosong.</p>
           </article>
 
           <article class="card">
@@ -382,8 +403,8 @@
                 <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
               </svg>
             </div>
-            <h3>Ganti Nama File &amp; Edit Kategori</h3>
-            <p>Ubah nama file (otomatis tersinkron ke Google Drive dengan ekstensi tetap aman) dan perbarui kategori arsip kapan saja tanpa perlu mengunggah ulang dokumen.</p>
+            <h3>Ganti Nama File &amp; Kategori Dinamis</h3>
+            <p>Ubah nama file (tersinkron otomatis ke Google Drive dengan ekstensi tetap aman) dan perbarui kategori arsip kapan saja. Admin dapat menambah atau menghapus daftar kategori arsip secara dinamis.</p>
           </article>
 
           <article class="card">
@@ -409,7 +430,19 @@
               </svg>
             </div>
             <h3>Gabung Arsip ke 1 File PDF</h3>
-            <p>Pilih beberapa arsip PDF, gambar, atau teks, atur urutannya dengan drag &amp; drop, pilih ukuran halaman (A4 Otomatis, A4 Semua, atau Asli), tambahkan bookmark otomatis, lalu simpan sebagai satu PDF.</p>
+            <p>Pilih beberapa arsip PDF, gambar, atau teks, atur urutannya dengan drag &amp; drop, pilih ukuran halaman (A4 Otomatis, A4 Semua, atau Asli), tambahkan bookmark otomatis, pratinjau hasil, lalu simpan sebagai satu PDF.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <h3>Pembaruan Online via Google Drive</h3>
+            <p>Dapatkan notifikasi pembaruan otomatis langsung di dalam aplikasi lengkap dengan catatan rilis, unduhan progres real-time dari Google Drive, verifikasi checksum <strong>SHA-256</strong> opsional, dan pemasangan tanpa kehilangan sesi login.</p>
           </article>
 
           <article class="card">
@@ -422,19 +455,6 @@
             <h3>Privasi Ketat &amp; Isolasi Instansi</h3>
             <p>Dokumen berstatus <strong>Privat</strong> sepenuhnya tersembunyi dari <strong>Admin</strong> maupun <strong>Petugas</strong> (hanya pemiliknya yang dapat melihat), dan akun <strong>Petugas</strong> hanya mengakses arsip terbuka dalam satu instansi yang sama.</p>
           </article>
-
-          <article class="card">
-            <div class="card-icon amber">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
-            </div>
-            <h3>Pengaturan Profil &amp; Kelola Instansi</h3>
-            <p>Pengguna dapat memperbarui nama lengkap dan instansi langsung dari menu akun, sementara Admin dapat menambah, mengubah, dan menyinkronkan daftar instansi serta mengelola hak akses pengguna.</p>
-          </article>
         </div>
       </div>
     </section>
@@ -443,18 +463,21 @@
       <div class="container">
         <div class="release-box">
           <div class="release-head">
-            <h2 class="section-title" style="margin: 0;">Yang Baru di ArsipKu v1.1</h2>
-            <span class="release-tag">Rilis 18 Desember 2026</span>
+            <h2 class="section-title" style="margin: 0;">Yang Baru di ArsipKu v1.2</h2>
+            <span class="release-tag">Rilis 19 Desember 2026</span>
           </div>
           <ul class="release-list">
-            <li>Unggah banyak file sekaligus dengan pilihan judul &amp; kategori per file serta tombol <em>Terapkan ke Semua</em>.</li>
-            <li>Animasi persentase progres unggahan real-time (0%&ndash;100%) dengan rincian ukuran data terkirim.</li>
-            <li>Fitur <strong>Ganti Nama File</strong> (sinkron dengan Google Drive) dan <strong>Edit Kategori</strong> langsung dari daftar maupun pratinjau.</li>
-            <li>Popup pratinjau transparan bergaya Google Drive dengan navigasi antar dokumen (&larr;/&rarr;), tombol silang, <strong>Esc</strong>, atau klik ruang kosong.</li>
-            <li>Tata letak <strong>Daftar &amp; Petak (Grid)</strong> dilengkapi thumbnail dokumen otomatis.</li>
-            <li>Indikator kuota Google Drive akun + pengelolaan <strong>Sampah Drive</strong> (Pulihkan, Hapus Permanen, Kosongkan Semua).</li>
-            <li>Pengaturan profil akun, kelola instansi (Admin), jendela otomatis di tengah layar, dan modal <strong>Tentang Aplikasi</strong>.</li>
+            <li><strong>Tema Gelap &amp; Terang (Dark Mode):</strong> Sakelar tema beranimasi di header sidebar dan halaman login yang tersimpan otomatis.</li>
+            <li><strong>Pembaruan Online via Google Drive:</strong> Cek update otomatis &amp; manual, catatan rilis, progres unduhan real-time, verifikasi SHA-256, dan dukungan pembaruan installer tanpa menghapus sesi login.</li>
+            <li><strong>Seret &amp; Lepas (Drag &amp; Drop):</strong> Tarik satu atau banyak file langsung dari File Explorer ke jendela ArsipKu untuk segera diunggah.</li>
+            <li><strong>Penanganan File Duplikat:</strong> Opsi <em>Ganti file yang ada</em> (update in-place di Google Drive), <em>Simpan kedua file</em>, atau <em>Lewati</em> saat nama file sama.</li>
+            <li><strong>Pilih Banyak &amp; Hapus Massal:</strong> Centang banyak arsip sekaligus pada mode Daftar maupun Petak untuk dihapus bersamaan.</li>
+            <li><strong>Kelola Kategori Dinamis (Admin):</strong> Tambah dan hapus daftar kategori arsip langsung melalui menu Pengaturan Sistem.</li>
+            <li><strong>Metadata Terpusat &amp; Penyempurnaan Stabilitas:</strong> Pengelolaan versi otomatis berbasis <code>metadata.json</code>, tata letak tombol info &amp; tema lebih rapi, dan arsitektur instalasi lebih stabil serta bebas error DLL.</li>
           </ul>
+          <div class="release-prev">
+            <strong>Mencakup seluruh fitur v1.1:</strong> unggah multi-file dengan progres 0%&ndash;100%, ganti nama file sinkron Drive, edit kategori, popup pratinjau transparan ala Google Drive, tampilan Daftar &amp; Petak ber-thumbnail, indikator kuota &amp; Sampah Drive, Gabung PDF, serta pengaturan profil &amp; kelola instansi.
+          </div>
         </div>
       </div>
     </section>
@@ -477,7 +500,7 @@
             <h3>Detail Aplikasi &amp; Kontak</h3>
             <p>Informasi pengembang dan dukungan resmi aplikasi ArsipKu:</p>
             <ul>
-              <li><strong>Aplikasi:</strong> ArsipKu &mdash; Arsip Digital (Versi 1.1)</li>
+              <li><strong>Aplikasi:</strong> ArsipKu &mdash; Arsip Digital (Versi 1.2)</li>
               <li><strong>Pengembang:</strong> Klinik Software</li>
               <li><strong>Halaman Resmi:</strong> <a href="https://mavval-07.github.io/ArsipKu/">mavval-07.github.io/ArsipKu</a></li>
               <li><strong>Email Dukungan:</strong> <a href="mailto:mavval.07@gmail.com">mavval.07@gmail.com</a></li>

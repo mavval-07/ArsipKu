@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kebijakan Privasi — ArsipKu v1.1</title>
-  <meta name="description" content="Kebijakan Privasi aplikasi desktop ArsipKu v1.1 (Arsip Digital) oleh Klinik Software terkait penggunaan akun Google dan Google Drive API.">
+  <title>Kebijakan Privasi — ArsipKu v1.2</title>
+  <meta name="description" content="Kebijakan Privasi aplikasi desktop ArsipKu v1.2 (Arsip Digital) oleh Klinik Software terkait penggunaan akun Google dan Google Drive API.">
   <style>
     :root {
       --bg: #f1f5f9;
@@ -182,7 +182,7 @@
         <div>
           <div class="brand-title-row">
             <span class="brand-name">ArsipKu</span>
-            <span class="ver-pill">v1.1</span>
+            <span class="ver-pill">v1.2</span>
           </div>
           <div class="brand-sub">Arsip Digital</div>
         </div>
@@ -194,10 +194,10 @@
   <main>
     <div class="container">
       <article class="doc">
-        <span class="updated">Versi 1.1 &middot; Terakhir diperbarui: 18 Desember 2026</span>
+        <span class="updated">Versi 1.2 &middot; Terakhir diperbarui: 19 Desember 2026</span>
         <h1>Kebijakan Privasi &mdash; ArsipKu</h1>
         <p class="lead">
-          Kebijakan Privasi ini menjelaskan bagaimana aplikasi desktop <strong>ArsipKu v1.1 (Arsip Digital)</strong>
+          Kebijakan Privasi ini menjelaskan bagaimana aplikasi desktop <strong>ArsipKu v1.2 (Arsip Digital)</strong>
           yang dikembangkan oleh <strong>Klinik Software</strong> mengumpulkan, menggunakan, menyimpan, dan melindungi
           informasi Anda saat masuk dan menggunakan layanan melalui akun Google.
         </p>
@@ -214,13 +214,16 @@
             <strong>Akses Google Drive</strong> (<code>drive.file</code>, <code>drive.readonly</code>):
             Digunakan secara khusus atas tindakan pengguna untuk:
             <ul>
-              <li>Membuat folder <code>ARSIP_DIGITAL_SAYA</code> dan mengunggah satu atau banyak file arsip sekaligus.</li>
+              <li>Membuat folder <code>ARSIP_DIGITAL_SAYA</code> serta mengunggah satu atau banyak file arsip sekaligus (termasuk melalui fitur seret &amp; lepas).</li>
+              <li>Memperbarui isi file yang sudah ada di Google Drive saat Anda memilih opsi <strong>Ganti file yang ada</strong> pada unggahan file duplikat.</li>
               <li>Menampilkan thumbnail dokumen (mode Petak) serta pratinjau dokumen bergaya Google Drive di dalam aplikasi.</li>
               <li>Mengunduh salinan file ke komputer Anda dan menggabungkan beberapa arsip menjadi satu file PDF secara lokal.</li>
               <li>Mengganti nama file di Google Drive saat Anda menggunakan fitur <strong>Ganti Nama File</strong>.</li>
+              <li>Memindahkan satu maupun banyak arsip terpilih sekaligus ke Sampah Google Drive saat Anda menghapus arsip.</li>
               <li>Membaca informasi kapasitas penyimpanan akun Google Drive (<code>storageQuota</code>) guna menampilkan indikator ruang terpakai dan ukuran Sampah.</li>
               <li>Mengelola folder <strong>Sampah Google Drive</strong> (menampilkan daftar file di Sampah, memulihkan file, menghapus permanen per file, atau mengosongkan Sampah setelah konfirmasi eksplisit dari Anda).</li>
               <li>Mengatur atau mencabut izin baca (<em>reader permission</em>) sesuai status privasi dokumen yang Anda pilih.</li>
+              <li>Mengunduh paket pembaruan resmi aplikasi dari tautan Google Drive yang ditetapkan oleh Admin instansi saat Anda menyetujui pembaruan aplikasi (dilengkapi verifikasi checksum <strong>SHA-256</strong> jika dikonfigurasi).</li>
             </ul>
           </li>
         </ul>
@@ -228,8 +231,8 @@
         <h2>2. Penggunaan &amp; Penyimpanan Data</h2>
         <ul>
           <li><strong>File Dokumen:</strong> Seluruh file yang Anda unggah disimpan langsung di Google Drive milik Anda sendiri (di dalam folder <code>ARSIP_DIGITAL_SAYA</code>), bukan pada server pihak ketiga.</li>
-          <li><strong>Metadata Arsip &amp; Profil:</strong> Informasi seperti nama lengkap, instansi/unit kerja, judul arsip, nama file, kategori, ukuran file, deskripsi, dan status privasi dicatat pada basis data internal instansi (Google Sheets) agar arsip mudah dicari, difilter, dan dikelola.</li>
-          <li><strong>Sesi Login &amp; Cache Sementara Lokal:</strong> Token autentikasi (<code>token.json</code>) dan preferensi tampilan (seperti mode Daftar/Petak) disimpan secara lokal di perangkat Anda agar sesi tetap nyaman digunakan. File cache sementara untuk pratinjau, thumbnail, dan penggabungan PDF disimpan hanya di direktori sementara lokal dan dibersihkan otomatis saat sesi berakhir atau Anda menekan tombol <strong>Keluar</strong>.</li>
+          <li><strong>Metadata Arsip, Profil, &amp; Pengaturan:</strong> Informasi seperti nama lengkap, instansi/unit kerja, judul arsip, nama file, kategori (termasuk daftar kategori dinamis), ukuran file, deskripsi, status privasi, serta informasi versi pembaruan aplikasi dicatat pada basis data internal instansi (Google Sheets) agar arsip mudah dicari, difilter, dan dikelola.</li>
+          <li><strong>Sesi Login, Preferensi, &amp; Cache Sementara Lokal:</strong> Token autentikasi (<code>token.json</code>) dan preferensi antarmuka lokal (seperti mode tampilan Daftar/Petak dan pilihan <strong>Tema Gelap/Terang</strong>) disimpan secara lokal di perangkat Anda agar sesi tetap nyaman digunakan, termasuk tetap terjaga saat pembaruan aplikasi. File sementara untuk pratinjau, thumbnail, seret &amp; lepas, penggabungan PDF, serta berkas installer pembaruan hanya disimpan di direktori sementara lokal dan dibersihkan otomatis setelah selesai atau saat Anda menekan tombol <strong>Keluar</strong>.</li>
           <li><strong>Privasi Dokumen Ketat &amp; Isolasi Instansi:</strong> Dokumen yang Anda tandai sebagai <strong>Privat</strong> sepenuhnya disembunyikan dari akses <strong>Admin</strong> maupun <strong>Petugas</strong> (hanya pemilik dokumen yang dapat melihatnya, dan izin baca Google Drive tidak diberikan atau langsung dicabut). Sementara itu, akun <strong>Petugas</strong> hanya dapat mengakses arsip berstatus <em>Terbuka</em> milik pengguna dalam satu instansi/unit kerja yang sama.</li>
         </ul>
 
@@ -247,12 +250,14 @@
         </div>
 
         <h2>4. Kontrol &amp; Hak Pengguna</h2>
-        <p>Anda memiliki kendali penuh atas akun, profil, dan dokumen Anda:</p>
+        <p>Anda memiliki kendali penuh atas akun, profil, preferensi, dan dokumen Anda:</p>
         <ul>
           <li>Memperbarui nama lengkap dan instansi/unit kerja kapan saja melalui menu <strong>Pengaturan Profil</strong>.</li>
+          <li>Memilih tindakan saat mengunggah file dengan nama yang sama (<em>Ganti file yang ada</em>, <em>Simpan kedua file</em>, atau <em>Lewati</em>).</li>
           <li>Mengganti nama file (tersinkron ke Google Drive) dan mengubah kategori arsip kapan saja.</li>
           <li>Mengubah status privasi dokumen antara <em>Terbuka</em> dan <em>Privat</em> (menyembunyikan dokumen dari Admin maupun Petugas) kapan saja.</li>
-          <li>Menghapus arsip ke Sampah Google Drive, memulihkan file dari Sampah, menghapus file secara permanen per item, atau mengosongkan Sampah Drive dengan konfirmasi.</li>
+          <li>Menghapus satu atau banyak arsip terpilih ke Sampah Google Drive, memulihkan file dari Sampah, menghapus file secara permanen per item, atau mengosongkan Sampah Drive dengan konfirmasi.</li>
+          <li>Mengatur tema tampilan (Gelap/Terang), tata letak Daftar/Petak, serta memeriksa pembaruan aplikasi kapan saja melalui menu <strong>Tentang Aplikasi</strong>.</li>
           <li>Menghapus sesi login lokal dan cache pratinjau dengan menekan tombol <strong>Keluar</strong> di aplikasi.</li>
           <li>Mencabut izin akses ArsipKu kapan saja melalui pengaturan akun Google di <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
         </ul>
