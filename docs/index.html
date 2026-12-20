@@ -105,7 +105,7 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="index.html" class="brand">
+      <a href="./" class="brand">
         <div class="brand-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="2" y="4" width="20" height="4.5" rx="1.5" fill="#ffffff"/>
@@ -125,7 +125,7 @@
         <a href="#unduh">Unduh</a>
         <a href="#fitur">Fitur</a>
         <a href="#keamanan">Keamanan</a>
-        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="privacy">Kebijakan Privasi</a>
       </nav>
     </div>
   </header>
@@ -145,7 +145,7 @@
           <div class="actions">
             <a href="#unduh" class="btn btn-primary">Unduh Aplikasi Terbaru</a>
             <a href="#fitur" class="btn btn-secondary">Lihat Fitur Utama</a>
-            <a href="privacy.html" class="btn btn-secondary">Kebijakan Privasi</a>
+            <a href="privacy" class="btn btn-secondary">Kebijakan Privasi</a>
           </div>
         </div>
       </div>
@@ -155,12 +155,11 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Unduh &amp; Rilis Terbaru</h2>
-            <p class="section-desc">Dipublikasikan langsung dari aplikasi Admin ArsipKu ke GitHub Pages.</p>
+            <h2 class="section-title" style="margin: 0;">Unduh &amp; Rilis Terbaru</h2>
           </div>
           <div class="sync-bar">
             <span class="sync-dot"></span>
-            <span>Pembaruan terakhir: 2026-12-20 23:57</span>
+            <span>Pembaruan terakhir: 2026-12-21 06:31</span>
           </div>
         </div>
 
@@ -188,7 +187,7 @@
             <div class="rel-notes">
               <div class="rel-notes-label">
                 <span>Catatan Pembaruan</span>
-                <span>Dipublikasikan 2026-12-20 23:57</span>
+                <span>Dipublikasikan 2026-12-21 06:31</span>
               </div>
               <ul>
                 <li>Tampilan folder per kategori &amp; subfolder dengan warna otomatis dan info lengkap.</li>
@@ -305,7 +304,7 @@
           <div>
             <h3>Transparansi Akses Google API</h3>
             <p>ArsipKu menggunakan protokol resmi Google OAuth 2.0 dan hanya meminta izin yang relevan untuk mengidentifikasi akun, memantau kuota Drive, serta mengelola file arsip di Google Drive pengguna.</p>
-            <p style="margin-top: 10px;">Detail lengkap tersedia di halaman <a href="privacy.html"><strong>Kebijakan Privasi ArsipKu</strong></a>.</p>
+            <p style="margin-top: 10px;">Detail lengkap tersedia di halaman <a href="privacy"><strong>Kebijakan Privasi ArsipKu</strong></a>.</p>
           </div>
           <div>
             <h3>Detail Aplikasi &amp; Kontak</h3>
@@ -327,8 +326,8 @@
     <div class="container footer-inner">
       <div>Copyright @ 2026, Arsipku. &mdash; Dikembangkan oleh <strong>Klinik Software</strong>.</div>
       <div style="display: flex; gap: 18px; flex-wrap: wrap;">
-        <a href="index.html">Beranda</a>
-        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="./">Beranda</a>
+        <a href="privacy">Kebijakan Privasi</a>
         <a href="https://github.com/Mavval-07/ArsipKu" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="mailto:mavval.07@gmail.com">Kontak</a>
       </div>
@@ -336,6 +335,11 @@
   </footer>
 
   <script>
+    try {
+      if (location.protocol.startsWith('http') && /\/index\.html$/i.test(location.pathname)) {
+        history.replaceState(null, '', location.pathname.replace(/\/index\.html$/i, '/') + location.search + location.hash);
+      }
+    } catch (_) {}
     function copySha(elId, btn) {
       const el = document.getElementById(elId);
       if (!el || !el.textContent) return;
