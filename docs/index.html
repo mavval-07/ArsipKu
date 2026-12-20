@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArsipKu v1.2 — Aplikasi Arsip Digital Desktop &amp; Android</title>
+  <meta name="description" content="ArsipKu v1.2 adalah aplikasi arsip digital Desktop Windows dan Android (APK) terintegrasi Google Drive oleh Klinik Software.">
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --surface-soft: #f8fafc; --text: #0f172a;
+      --muted: #475569; --subtle: #64748b; --border: #e2e8f0;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --primary-soft: #eff6ff;
+      --amber: #d97706; --amber-soft: #fef3c7; --emerald: #059669; --emerald-soft: #ecfdf5;
+      --indigo: #4f46e5; --indigo-soft: #eef2ff; --rose: #e11d48; --rose-soft: #fff1f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand:hover { text-decoration: none; }
+    .brand-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--primary); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(37,99,235,.25); flex-shrink: 0; }
+    .brand-title-row { display: flex; align-items: center; gap: 7px; }
+    .brand-name { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .ver-pill { font-size: 11px; font-weight: 700; color: var(--primary-dark); background: var(--primary-soft); border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px; line-height: 1.2; }
+    .brand-sub { font-size: 10px; font-weight: 700; color: var(--amber); letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--primary); text-decoration: none; }
+    .hero { padding: 60px 0 48px; background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 55%, #e0e7ff 100%); border-bottom: 1px solid var(--border); }
+    .hero-inner { max-width: 820px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid #bfdbfe; color: var(--primary-dark); padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 18px; }
+    h1 { margin: 0 0 14px; font-size: clamp(28px, 4.5vw, 42px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+    .hero p { margin: 0 0 26px; font-size: 16px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-size: 14px; font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: transform .12s ease, background .15s ease; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.22); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 8px 20px rgba(5,150,105,.22); }
+    .btn-emerald:hover { background: #047857; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #f8fafc; }
+    .btn-sm { padding: 8px 13px; font-size: 12.5px; border-radius: 10px; }
+    .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+    section { padding: 48px 0; }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .section-title { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+    .section-desc { margin: 0; font-size: 15px; color: var(--subtle); }
+    .sync-bar { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--subtle); }
+    .sync-dot { width: 8px; height: 8px; border-radius: 999px; background: #10b981; box-shadow: 0 0 0 4px rgba(16,185,129,.18); display: inline-block; }
+    .release-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .release-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: 0 6px 20px rgba(15,23,42,.05); display: flex; flex-direction: column; gap: 16px; }
+    .release-card.desktop { border-top: 4px solid var(--primary); }
+    .release-card.android { border-top: 4px solid var(--emerald); }
+    .rel-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .rel-brand { display: flex; align-items: center; gap: 12px; }
+    .rel-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rel-icon.blue { background: var(--primary-soft); color: var(--primary); }
+    .rel-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .rel-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .rel-sub { font-size: 12px; color: var(--subtle); }
+    .rel-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .pill-blue { background: var(--primary-soft); color: var(--primary-dark); }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-slate { background: #f1f5f9; color: var(--subtle); }
+    .rel-notes { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; flex: 1; }
+    .rel-notes-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--subtle); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
+    .rel-notes ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+    .rel-notes li { margin-bottom: 5px; }
+    .sha-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 7px 11px; font-size: 11px; color: var(--subtle); }
+    .sha-val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+    .sha-copy { border: 0; background: var(--primary-soft); color: var(--primary-dark); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 7px; cursor: pointer; flex-shrink: 0; }
+    .sha-copy:hover { background: #dbeafe; }
+    .rel-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 4px 14px rgba(15,23,42,.04); }
+    .card-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .card-icon.amber { background: var(--amber-soft); color: var(--amber); }
+    .card-icon.emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .card-icon.indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .info-box h3 { margin: 0 0 8px; font-size: 17px; font-weight: 800; }
+    .info-box p, .info-box li { font-size: 14px; color: var(--muted); }
+    .info-box ul { margin: 8px 0 0; padding-left: 18px; }
+    .info-box li { margin-bottom: 6px; }
+    footer { margin-top: 24px; background: #0f172a; color: #cbd5e1; padding: 32px 0; font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    footer a { color: #93c5fd; font-weight: 600; }
+    @media (max-width: 640px) { .nav-links { gap: 12px; font-size: 13px; } .hero { padding: 44px 0 36px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="4.5" rx="1.5" fill="#ffffff"/>
+            <path d="M4 10H20V18.5C20 19.6 19.1 20.5 18 20.5H6C4.9 20.5 4 19.6 4 18.5V10Z" fill="#ffffff"/>
+            <rect x="9" y="13" width="6" height="2" rx="1" fill="#2563eb"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">ArsipKu</span>
+            <span class="ver-pill">v1.2</span>
+          </div>
+          <div class="brand-sub">Arsip Digital</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#unduh">Unduh</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#keamanan">Keamanan</a>
+        <a href="privacy.html">Kebijakan Privasi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="badge">Versi 1.2 &middot; Desktop Windows &amp; Android (APK) &middot; Terintegrasi Google Drive</div>
+          <h1>Kelola Arsip Digital Lebih Rapi, Cepat, dan Aman</h1>
+          <p>
+            <strong>ArsipKu</strong> adalah aplikasi pengelolaan arsip digital dari <strong>Klinik Software</strong> untuk
+            <strong>Desktop Windows</strong> dan <strong>Android</strong>. Dokumen tersusun rapi dalam folder per kategori &amp; subfolder,
+            mendukung seret atau klik kanan untuk memindahkan file antar folder, unggah banyak file sekaligus, tema gelap &amp; terang,
+            pratinjau bergaya Google Drive, gabung PDF, serta pembaruan aplikasi otomatis lewat Google Drive.
+          </p>
+          <div class="actions">
+            <a href="#unduh" class="btn btn-primary">Unduh Aplikasi Terbaru</a>
+            <a href="#fitur" class="btn btn-secondary">Lihat Fitur Utama</a>
+            <a href="privacy.html" class="btn btn-secondary">Kebijakan Privasi</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="unduh">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Unduh &amp; Rilis Terbaru</h2>
+            <p class="section-desc">Dipublikasikan langsung dari aplikasi Admin ArsipKu ke GitHub Pages.</p>
+          </div>
+          <div class="sync-bar">
+            <span class="sync-dot"></span>
+            <span>Pembaruan terakhir: 2026-12-20 22:54</span>
+          </div>
+        </div>
+
+        <div class="release-grid">
+          <article class="release-card desktop">
+            <div class="rel-top">
+              <div class="rel-brand">
+                <div class="rel-icon blue">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="rel-title">ArsipKu Desktop</h3>
+                  <div class="rel-sub">Windows 10 / 11 (64-bit &middot; .exe / .zip)</div>
+                </div>
+              </div>
+              <div class="rel-badges">
+                <span class="pill pill-blue">v1.2</span>
+                <span class="pill pill-rose">Wajib</span>
+              </div>
+            </div>
+            <div class="rel-notes">
+              <div class="rel-notes-label">
+                <span>Catatan Pembaruan</span>
+                <span>Dipublikasikan 2026-12-20 22:54</span>
+              </div>
+              <ul>
+                <li>Tampilan folder per kategori &amp; subfolder dengan warna otomatis dan info lengkap.</li>
+                <li>Seret (drag &amp; drop) atau klik kanan file untuk memindahkan antar folder.</li>
+                <li>Tema gelap/terang, unggah banyak file, opsi duplikat, dan pembaruan online.</li>
+              </ul>
+            </div>
+            
+            <div class="rel-actions">
+              <a href="https://drive.usercontent.google.com/download?id=12lL6QG6CcL6rDDApSKz-jRQbBMYabgdZ&amp;export=download&amp;confirm=t" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Unduh Desktop v1.2</a>
+              <a href="https://drive.google.com/file/d/12lL6QG6CcL6rDDApSKz-jRQbBMYabgdZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Buka di Drive</a>
+            </div>
+          </article>
+
+          <article class="release-card android">
+            <div class="rel-top">
+              <div class="rel-brand">
+                <div class="rel-icon emerald">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2"/>
+                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="rel-title">ArsipKu Android</h3>
+                  <div class="rel-sub">Android 8.0+ (Distribusi Internal &middot; .apk)</div>
+                </div>
+              </div>
+              <div class="rel-badges">
+                <span class="pill pill-slate">Belum diatur</span>
+                
+              </div>
+            </div>
+            <div class="rel-notes">
+              <div class="rel-notes-label">
+                <span>Catatan Pembaruan</span>
+                <span>Belum tersedia</span>
+              </div>
+              <ul>
+                <li>Belum ada file Android (APK) yang dipublikasikan oleh Admin.</li>
+              </ul>
+            </div>
+            
+            <div class="rel-actions">
+              <a href="#unduh" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="btn btn-emerald btn-sm">APK Belum Tersedia</a>
+              
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" style="padding-top: 8px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Fitur Utama ArsipKu</h2>
+            <p class="section-desc">Dirancang untuk pengelolaan dokumen harian instansi dan pegawai secara rapi, cepat, dan aman.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+            <h3>Folder Kategori, Subfolder, &amp; Pindah File</h3>
+            <p>Arsip tampil per folder kategori dengan warna khusus saat berisi serta info jumlah file, subfolder, dan ukuran. Tambah subfolder bertingkat, lalu seret atau klik kanan file untuk memindahkan antar folder (kategori ikut berubah otomatis).</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+            <h3>Unggah Banyak File, Drag &amp; Drop, &amp; Duplikat</h3>
+            <p>Pilih atau seret satu maupun banyak file sekaligus ke folder &amp; subfolder tujuan dengan progres real-time 0%&ndash;100% serta opsi cerdas saat nama file sama (<em>Ganti</em>, <em>Simpan Keduanya</em>, atau <em>Lewati</em>).</p>
+          </article>
+          <article class="card">
+            <div class="card-icon indigo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+            <h3>Tema Gelap &amp; Terang Beranimasi</h3>
+            <p>Beralih nyaman antara mode <strong>Terang</strong> dan <strong>Gelap</strong> melalui sakelar tema beranimasi di desktop maupun Android. Preferensi tema tersimpan otomatis.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Pratinjau Dokumen Bergaya Google Drive</h3>
+            <p>Tinjau PDF (panel halaman, zoom, Fit, cetak, dan simpan), gambar, maupun teks dalam popup transparan lengkap dengan navigasi &larr;/&rarr; serta tampilan Daftar/Petak ber-thumbnail.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon emerald"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></div>
+            <h3>Kuota Drive, Hapus Massal, &amp; Sampah</h3>
+            <p>Pantau kapasitas ArsipKu dan kuota asli Google Drive, centang banyak arsip untuk hapus atau pindah massal, serta kelola Sampah Google Drive secara aman.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <h3>Gabung Arsip ke 1 File PDF</h3>
+            <p>Gabungkan beberapa PDF, gambar, atau teks, atur urutannya dengan drag &amp; drop, pilih ukuran halaman A4/Asli, tambahkan bookmark otomatis, pratinjau hasil, lalu simpan.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon indigo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+            <h3>Pembaruan Online Desktop &amp; Android</h3>
+            <p>Rilis Desktop dan Android (APK) dikelola terpisah dari Pengaturan Admin, mendukung unggah langsung ke Google Drive, verifikasi <strong>SHA-256</strong>, dan publikasi otomatis ke GitHub Pages.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+            <h3>Privasi Ketat &amp; Isolasi Instansi</h3>
+            <p>Dokumen <strong>Privat</strong> tersembunyi dari <strong>Admin</strong> maupun <strong>Petugas</strong> (hanya pemilik yang melihat), dan <strong>Petugas</strong> hanya mengakses arsip terbuka dalam satu instansi.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon emerald"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+            <h3>Ganti Nama File &amp; Kategori Dinamis</h3>
+            <p>Ubah nama file (tersinkron otomatis ke Google Drive dengan ekstensi tetap aman) kapan saja. Admin dapat mengelola kategori arsip dan instansi secara dinamis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="keamanan" style="padding-top: 8px;">
+      <div class="container">
+        <div class="info-box">
+          <div>
+            <h3>Transparansi Akses Google API</h3>
+            <p>ArsipKu menggunakan protokol resmi Google OAuth 2.0 dan hanya meminta izin yang relevan untuk mengidentifikasi akun, memantau kuota Drive, serta mengelola file arsip di Google Drive pengguna.</p>
+            <p style="margin-top: 10px;">Detail lengkap tersedia di halaman <a href="privacy.html"><strong>Kebijakan Privasi ArsipKu</strong></a>.</p>
+          </div>
+          <div>
+            <h3>Detail Aplikasi &amp; Kontak</h3>
+            <p>Informasi pengembang dan repositori resmi aplikasi ArsipKu:</p>
+            <ul>
+              <li><strong>Aplikasi:</strong> ArsipKu &mdash; Arsip Digital (Desktop v1.2)</li>
+              <li><strong>Pengembang:</strong> Klinik Software</li>
+              <li><strong>Repositori GitHub:</strong> <a href="https://github.com/mavval-07/ArsipKu" target="_blank" rel="noopener noreferrer">github.com/mavval-07/ArsipKu</a></li>
+              <li><strong>Halaman Resmi:</strong> <a href="https://mavval-07.github.io/ArsipKu/">mavval-07.github.io/ArsipKu</a></li>
+              <li><strong>Email Dukungan:</strong> <a href="mailto:mavval.07@gmail.com">mavval.07@gmail.com</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Copyright @ 2026, Arsipku. &mdash; Dikembangkan oleh <strong>Klinik Software</strong>.</div>
+      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+        <a href="index.html">Beranda</a>
+        <a href="privacy.html">Kebijakan Privasi</a>
+        <a href="https://github.com/mavval-07/ArsipKu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:mavval.07@gmail.com">Kontak</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function copySha(elId, btn) {
+      const el = document.getElementById(elId);
+      if (!el || !el.textContent) return;
+      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
