@@ -2,7 +2,7 @@
   "appName": "ArsipKu",
   "appSubtitle": "Arsip Digital",
   "developer": "Klinik Software",
-  "updatedAt": "2026-12-21 08:39",
+  "updatedAt": "2026-12-21 11:55",
   "desktop": {
     "version": "1.2",
     "driveLink": "https://drive.google.com/file/d/1dsPiwepq4wXhO6E6IK70hNqjyk_JN8Az/view?usp=sharing",
@@ -15,11 +15,11 @@
   },
   "android": {
     "version": "1.2",
-    "driveLink": "https://drive.google.com/file/d/1RVAtGZ2MbgZpo9ZJz5QAxI-en3fK-jsE/view?usp=sharing",
-    "fileId": "1RVAtGZ2MbgZpo9ZJz5QAxI-en3fK-jsE",
-    "downloadUrl": "https://drive.usercontent.google.com/download?id=1RVAtGZ2MbgZpo9ZJz5QAxI-en3fK-jsE&export=download&confirm=t",
+    "driveLink": "https://drive.google.com/file/d/1tr3ZpPXexu_ahVbmvWw4aGsxBBDU0fCb/view?usp=sharing",
+    "fileId": "1tr3ZpPXexu_ahVbmvWw4aGsxBBDU0fCb",
+    "downloadUrl": "https://drive.usercontent.google.com/download?id=1tr3ZpPXexu_ahVbmvWw4aGsxBBDU0fCb&export=download&confirm=t",
     "notes": "",
-    "sha256": "2a91386803de34a2b501f7bbee5d7d70a8b29c9cdb80cf46cfbe8af73b663dd8",
+    "sha256": "b6445ab2c7353adcfcdf6be2bf50a441fa1086e1c778fd850913a5b468074558",
     "mandatory": true,
     "updatedAt": ""
   }
